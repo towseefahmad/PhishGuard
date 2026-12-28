@@ -1,0 +1,19 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Database
+phishing_checks.db
+*.db
+
+# Raw datasets
+tranco.zip
+tranco_data/
+
+# Temporary files
+*.log
+.DS_Store
+# Downloaded phishing feed
+phishing_feed.txt

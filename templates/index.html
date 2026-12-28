@@ -1,0 +1,205 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="hero">
+    <h2>PhishGuard Analytics</h2>
+    <p>Machine-learning-assisted URL risk analysis.</p>
+
+    <form method="POST">
+        <input
+            type="text"
+            name="url"
+            placeholder="https://example.com/login"
+            required
+        >
+        <button type="submit">Analyze URL</button>
+    </form>
+
+    <small>This tool does not open or visit submitted websites.</small>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <span>Total scans</span>
+        <h2>{{ stats.total }}</h2>
+    </div>
+
+    <div class="stat-card danger">
+        <span>High risk</span>
+        <h2>{{ stats.high }}</h2>
+    </div>
+
+    <div class="stat-card warning">
+        <span>Suspicious</span>
+        <h2>{{ stats.suspicious }}</h2>
+    </div>
+
+    <div class="stat-card success">
+        <span>Lower risk</span>
+        <h2>{{ stats.lower }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <span>Average risk score</span>
+        <h2>{{ stats.average }}/100</h2>
+    </div>
+
+</section>
+
+<section class="charts-grid">
+
+    <div class="panel chart-card">
+        <h2>Risk Distribution</h2>
+        <canvas id="riskChart"></canvas>
+    </div>
+
+    <div class="panel chart-card">
+        <h2>Scan Statistics</h2>
+        <canvas id="scanChart"></canvas>
+    </div>
+
+</section>
+
+<section class="panel">
+    <h2>Recent checks</h2>
+
+    {% if checks %}
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Score</th>
+                    <th>Verdict</th>
+                    <th>Date</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for check in checks %}
+                <tr>
+                    <td class="url">{{ check.url }}</td>
+                    <td>{{ check.score }}/100</td>
+                    <td>{{ check.verdict }}</td>
+                    <td>{{ check.checked_at }}</td>
+                    <td>
+                        <a href="{{ url_for(
+                            'detail',
+                            check_id=check.id
+                        ) }}">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+        <p>No URLs checked yet.</p>
+    {% endif %}
+
+</section>
+
+<p class="muted">
+    Educational prototype. A low-risk result is not a safety guarantee.
+</p>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const high = {{ stats.high }};
+const suspicious = {{ stats.suspicious }};
+const lower = {{ stats.lower }};
+
+const chartLabels = [
+    "High Risk",
+    "Suspicious",
+    "Lower Risk"
+];
+
+const chartData = [high, suspicious, lower];
+
+new Chart(document.getElementById("riskChart"), {
+    type: "doughnut",
+
+    data: {
+        labels: chartLabels,
+        datasets: [{
+            data: chartData,
+            backgroundColor: [
+                "#ef5350",
+                "#ffb74d",
+                "#4caf85"
+            ],
+            borderWidth: 0
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: "bottom",
+                labels: {
+                    color: "#e8eef9",
+                    padding: 20
+                }
+            }
+        }
+    }
+});
+
+new Chart(document.getElementById("scanChart"), {
+    type: "bar",
+
+    data: {
+        labels: chartLabels,
+        datasets: [{
+            label: "Number of scans",
+            data: chartData,
+            backgroundColor: [
+                "#ef5350",
+                "#ffb74d",
+                "#4caf85"
+            ],
+            borderRadius: 7
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        scales: {
+            x: {
+                ticks: { color: "#9fb0c9" },
+                grid: { display: false }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    color: "#9fb0c9",
+                    precision: 0
+                },
+                grid: { color: "#293b58" }
+            }
+        },
+        plugins: {
+            legend: { display: false }
+        }
+    }
+});
+</script>
+
+{% endblock %}

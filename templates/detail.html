@@ -1,0 +1,56 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="{{ url_for('index') }}">← Dashboard</a>
+
+<section class="panel">
+
+    <h2>Analysis Result</h2>
+
+    <p class="url">{{ item.url }}</p>
+
+    <div class="score">
+        {{ item.score }}
+        <small>/100 risk score</small>
+    </div>
+
+    <h3>{{ item.verdict }}</h3>
+
+    <p class="muted">
+        Checked {{ item.checked_at }}
+    </p>
+
+    <h3>Detection Findings</h3>
+
+    <ul>
+        {% for r in reasons %}
+            <li>{{ r }}</li>
+        {% endfor %}
+    </ul>
+
+    <p class="note">
+        This is an experimental machine-learning and
+        heuristic assessment, not proof that a website
+        is malicious or safe.
+    </p>
+
+    <div class="report-actions">
+
+        <a
+            href="{{ url_for('download_report', check_id=item.id) }}"
+            class="download-btn"
+        >
+            Download PDF Report
+        </a>
+
+        <a href="{{ url_for('index') }}" class="back-btn">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
