@@ -17,3 +17,5 @@ tranco_data/
 .DS_Store
 # Downloaded phishing feed
 phishing_feed.txt
+# Experimental model files
+experiments_archive/
