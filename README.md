@@ -227,3 +227,309 @@ GitHub: https://github.com/towseefahmad
 PhishGuard is an educational cybersecurity project. It should not be considered a replacement for professional security solutions or established browser protection systems.
 
 Use responsibly.
+# 🛡️ PhishGuard — ML-Based Phishing URL Detection
+
+
+
+PhishGuard is an educational cybersecurity project that uses Machine Learning and heuristic analysis to identify potentially malicious URLs.
+
+
+
+It analyzes URL characteristics, estimates phishing risk, and generates downloadable PDF reports.
+
+
+
+## 🚀 Features
+
+
+
+\- Machine-learning-based URL classification.
+
+\- Random Forest classifier.
+
+\- URL feature extraction.
+
+\- Heuristic-based risk assessment.
+
+\- Combined risk scoring.
+
+\- Flask web application.
+
+\- Scan history and analytics dashboard.
+
+\- Detailed detection findings.
+
+\- Downloadable PDF reports.
+
+
+
+## 🧠 Machine Learning
+
+
+
+\*\*Algorithm:\*\* Random Forest Classifier
+
+
+
+\*\*Training configuration:\*\*
+
+\- Estimators: 200
+
+\- Maximum depth: 15
+
+\- Class weighting: Balanced
+
+\- Train/test split: 80/20
+
+
+
+### Dataset
+
+
+
+\- Total samples: 10,219
+
+\- Legitimate URLs: 10,000
+
+\- Phishing URLs: 219
+
+
+
+The dataset is highly imbalanced, which is an important limitation when interpreting model performance.
+
+
+
+### Validation
+
+
+
+The project includes:
+
+\- Stratified train/test evaluation.
+
+\- Host-based group validation.
+
+\- Confusion matrix analysis.
+
+\- Feature importance analysis.
+
+\- Controlled unseen-URL testing.
+
+
+
+Initial evaluations reported 100% accuracy. These results should not be interpreted as evidence of equivalent real-world detection performance.
+
+
+
+## 🔍 Extracted URL Features
+
+
+
+PhishGuard analyzes:
+
+\- URL length
+
+\- Hostname length
+
+\- Number of dots and hyphens
+
+\- Special characters
+
+\- Digit count
+
+\- HTTPS usage
+
+\- IP address usage
+
+\- Suspicious keywords
+
+\- Subdomain count
+
+
+
+## 🛠️ Technology Stack
+
+
+
+\- Python
+
+\- Flask
+
+\- Scikit-learn
+
+\- Pandas
+
+\- NumPy
+
+\- Joblib
+
+\- HTML
+
+\- CSS
+
+
+
+## 📂 Project Structure
+
+
+
+```text
+
+PhishGuard/
+
+├── app.py
+
+├── features.py
+
+├── train\_model.py
+
+├── prepare\_dataset.py
+
+├── phishing\_model.pkl
+
+├── phishing\_urls.csv
+
+├── requirements.txt
+
+├── README.md
+
+├── static/
+
+│   └── style.css
+
+├── templates/
+
+│   ├── base.html
+
+│   ├── index.html
+
+│   └── detail.html
+
+└── screenshots/
+
+```
+
+
+
+## ⚙️ Installation
+
+
+
+Clone the repository:
+
+
+
+```bash
+
+git clone https://github.com/towseefahmad/PhishGuard.git
+
+cd PhishGuard
+
+```
+
+
+
+Create a virtual environment:
+
+
+
+```bash
+
+python -m venv venv
+
+```
+
+
+
+Activate it on Windows:
+
+
+
+```powershell
+
+venv\\Scripts\\activate
+
+```
+
+
+
+Install dependencies:
+
+
+
+```bash
+
+pip install -r requirements.txt
+
+```
+
+
+
+Run the application:
+
+
+
+```bash
+
+python app.py
+
+```
+
+
+
+Open:
+
+
+
+```text
+
+http://127.0.0.1:5000
+
+```
+
+
+
+## 📸 Screenshots
+
+
+
+Project screenshots are available in the `screenshots/` directory.
+
+
+
+## ⚠️ Disclaimer
+
+
+
+PhishGuard is an educational cybersecurity project. Its predictions are experimental and should not be treated as verified probabilities or definitive proof that a URL is malicious or safe.
+
+
+
+The application does not visit submitted websites.
+
+
+
+## 👨‍💻 Author
+
+
+
+\*\*Towseef Ahmad Ganie\*\*
+
+
+
+BCA Graduate | Cybersecurity Enthusiast
+
+
+
+GitHub: https://github.com/towseefahmad
+
+
+
+\---
+
+
+
+\*Built as an educational cybersecurity and machine learning project.\*
+
+
+
